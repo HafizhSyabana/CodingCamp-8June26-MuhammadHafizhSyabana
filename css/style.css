@@ -1,0 +1,425 @@
+/* ============================================================
+   Expense & Budget Visualizer — Stylesheet
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. Baseline Reset
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Prevent horizontal scroll at any viewport width >= 320 px */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #1a1a2e;
+  background-color: #f4f6fb;
+  min-width: 320px;
+  /* Guard against any child causing horizontal overflow */
+  overflow-x: hidden;
+}
+
+/* ------------------------------------------------------------
+   2. Typography helpers
+   ------------------------------------------------------------ */
+h1 {
+  font-size: clamp(1.25rem, 5vw, 2rem);
+  font-weight: 700;
+  color: #fff;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #16213e;
+}
+
+/* ------------------------------------------------------------
+   3. Header / Balance section
+   ------------------------------------------------------------ */
+header {
+  background-color: #16213e;
+  color: #fff;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#balance-section {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+#balance-display {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e2b96f;
+}
+
+/* ------------------------------------------------------------
+   4. Main layout — single-column stack by default
+   ------------------------------------------------------------ */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Sections share a card-like look */
+main > section {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem;
+  width: 100%;
+  /* Prevent any internal content from causing horizontal scroll */
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------
+   5. Input Form (#form-section)
+   ------------------------------------------------------------ */
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid #cdd5df;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: #1a1a2e;
+  background: #fafafa;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  /* Prevent inputs from breaking layout */
+  width: 100%;
+  max-width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+/* Visible focus indicator (meets WCAG 2.1 SC 2.4.7) */
+.form-group input:focus-visible,
+.form-group select:focus-visible {
+  outline: 2px solid #4361ee;
+  outline-offset: 2px;
+}
+
+#transaction-form button[type="submit"] {
+  align-self: flex-start;
+  padding: 0.55rem 1.5rem;
+  background-color: #4361ee;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#transaction-form button[type="submit"]:hover {
+  background-color: #3451d1;
+}
+
+#transaction-form button[type="submit"]:focus-visible {
+  outline: 2px solid #4361ee;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.25);
+}
+
+/* Inline validation error messages */
+.error-msg {
+  font-size: 0.8rem;
+  color: #d62828;
+  min-height: 1rem; /* reserve space so layout doesn't jump */
+}
+
+/* ------------------------------------------------------------
+   6. Transaction List (#list-section)
+   ------------------------------------------------------------ */
+#transaction-list {
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+  /* Show scrollbar only when needed; avoid layout shift */
+  overflow-x: hidden;
+  border: 1px solid #e8ecf1;
+  border-radius: 6px;
+}
+
+#transaction-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid #e8ecf1;
+  font-size: 0.9rem;
+}
+
+#transaction-list li:last-child {
+  border-bottom: none;
+}
+
+#transaction-list li:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+/* Empty-state placeholder */
+#transaction-list #empty-placeholder {
+  justify-content: center;
+  color: #888;
+  font-style: italic;
+  padding: 1rem;
+  border-bottom: none;
+}
+
+.item-name {
+  flex: 1 1 120px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.item-amount {
+  font-weight: 700;
+  color: #d62828;
+  white-space: nowrap;
+}
+
+.item-category {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Category badge colors */
+.item-category[data-category="Food"] {
+  background-color: #ffe0e6;
+  color: #a8002a;
+}
+
+.item-category[data-category="Transport"] {
+  background-color: #daeeff;
+  color: #005a96;
+}
+
+.item-category[data-category="Fun"] {
+  background-color: #fff6cc;
+  color: #7a5c00;
+}
+
+/* Delete button on each list item */
+.delete-btn {
+  margin-left: auto;
+  padding: 0.3rem 0.75rem;
+  background-color: #fff0f0;
+  color: #d62828;
+  border: 1.5px solid #f5c6c6;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.delete-btn:hover {
+  background-color: #d62828;
+  color: #fff;
+  border-color: #d62828;
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid #d62828;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   7. Chart (#chart-section)
+   ------------------------------------------------------------ */
+#chart-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#spending-chart {
+  max-width: 320px;
+  width: 100%;
+  height: auto;
+}
+
+#chart-empty-msg {
+  color: #888;
+  font-style: italic;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* Category-color legend
+   Used by the chart section to display a swatch + label per category.
+   Colors match CATEGORY_COLORS in app.js:
+     Food      → #FF6384
+     Transport → #36A2EB
+     Fun       → #FFCE56
+   ------------------------------------------------------------------ */
+.legend-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* Pre-defined category swatches */
+.legend-color[data-category="Food"]      { background-color: #FF6384; }
+.legend-color[data-category="Transport"] { background-color: #36A2EB; }
+.legend-color[data-category="Fun"]       { background-color: #FFCE56; }
+
+.legend-label {
+  color: #333;
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------
+   8. Storage error banner
+   ------------------------------------------------------------ */
+
+/* Primary banner ID used by app.js (_showErrorBanner / _hideErrorBanner) */
+#error-banner {
+  background-color: #ffeaea;
+  border: 1.5px solid #f5c6c6;
+  color: #d62828;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  /* Managed via the `hidden` HTML attribute — no extra CSS needed to hide */
+}
+
+/* Legacy alias kept for backwards compatibility */
+#storage-error-banner {
+  display: none;
+  background-color: #ffeaea;
+  border: 1.5px solid #f5c6c6;
+  color: #d62828;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+#storage-error-banner.visible {
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   9. Responsive — wider viewports (>= 640 px)
+   ------------------------------------------------------------ */
+@media (min-width: 640px) {
+  header {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+
+  main {
+    padding: 1.5rem 2rem;
+  }
+
+  #transaction-form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  #transaction-form .form-group {
+    flex: 1 1 160px;
+  }
+
+  #transaction-form button[type="submit"] {
+    align-self: flex-end;
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  #form-section {
+    grid-column: 1 / -1;
+  }
+
+  #list-section {
+    grid-column: 1 / 2;
+  }
+
+  #chart-section {
+    grid-column: 2 / 3;
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Track personal expenses by category, view a running total balance, and visualize spending distribution." />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+
+    <!-- Storage quota-exceeded error banner (hidden by default) — Req 5.6 -->
+    <div id="error-banner" role="alert" aria-live="assertive" hidden>
+      Could not save: storage quota exceeded.
+    </div>
+
+    <header>
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <section aria-label="Total Balance" id="balance-section">
+        <p>Total Balance: <span id="balance-display">0.00</span></p>
+      </section>
+    </header>
+
+    <main>
+
+      <!-- Add Transaction -->
+      <section aria-label="Add Transaction" id="form-section">
+        <h2>Add Transaction</h2>
+        <form id="transaction-form" novalidate>
+
+          <div class="form-group">
+            <label for="item-name">Item Name</label>
+            <input
+              type="text"
+              id="item-name"
+              name="item-name"
+              maxlength="100"
+              autocomplete="off"
+              aria-required="true"
+              aria-describedby="item-name-error"
+              placeholder="e.g. Lunch"
+            />
+            <span class="error-msg" id="item-name-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Amount</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              min="0.01"
+              max="999999999.99"
+              step="0.01"
+              aria-required="true"
+              aria-describedby="amount-error"
+              placeholder="0.00"
+            />
+            <span class="error-msg" id="amount-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" aria-required="true">
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+            </select>
+          </div>
+
+          <button type="submit">Add</button>
+
+        </form>
+      </section>
+
+      <!-- Transaction List -->
+      <section aria-label="Transaction List" id="list-section">
+        <div class="list-header">
+          <h2>Transactions</h2>
+          <select id="sort-control" aria-label="Sort transactions">
+            <option value="default">Default (Newest First)</option>
+            <option value="amount-asc">Amount: Low to High</option>
+            <option value="amount-desc">Amount: High to Low</option>
+            <option value="category-az">Category: A-Z</option>
+          </select>
+        </div>
+        <ul id="transaction-list" aria-live="polite" aria-label="Transaction entries">
+          <li id="empty-placeholder">No transactions yet.</li>
+        </ul>
+      </section>
+
+      <!-- Spending Chart -->
+      <section aria-label="Spending Chart" id="chart-section">
+        <h2>Spending by Category</h2>
+        <canvas id="spending-chart" role="img" aria-label="Pie chart showing spending distribution by category"></canvas>
+        <p id="chart-empty-msg" hidden>No data available.</p>
+      </section>
+
+    </main>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- App -->
+    <script src="js/app.js"></script>
+
+  </body>
+</html>
